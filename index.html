@@ -1,51 +1,190 @@
-<html>
+<!-- Declares that this document uses modern HTML5 standards -->
+<!DOCTYPE html>
+<!-- Root HTML element; lang="en" helps screen readers and search engines -->
+<html lang="en">
 <head>
+    <!-- Sets character encoding to UTF-8 so special characters (like — and &) display properly -->
+    <meta charset="UTF-8">
+    <!-- ESSENTIAL FOR MOBILE: Tells phones to match the screen width instead of zooming out -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Sets the title shown in the browser tab -->
     <title>Introduction to Computer Science</title>
+    <!-- Sets the small icon shown in the browser tab (relative path works safely over HTTPS) -->
     <link rel="icon" href="images/faviconicon.jpeg">
+
+    <!-- Internal CSS block replacing old <font> and inline styles so the page adapts to any screen -->
+    <style>
+        /* Ensures padding and borders are included inside element widths so nothing overflows */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Styles the main page body (replaces old background="" and inline body styles) */
+        body {
+            background-image: url("images/bgimg.jpeg"); /* Sets your background image */
+            background-size: cover; /* Makes the background image cover the whole screen smoothly */
+            background-attachment: fixed; /* Keeps the background steady while scrolling */
+            border: 5px solid #2B4C78; /* Keeps your dark blue outer border */
+            padding: 20px; /* Inner spacing around your content */
+            margin: 15px; /* Outer spacing around the border */
+            font-family: Arial, sans-serif; /* Clean, readable font across all devices */
+            line-height: 1.6; /* Adds breathing room between lines of text for easier reading */
+        }
+
+        /* Header container that holds the left image, scrolling banner, and right image */
+        .header-row {
+            display: flex; /* Places the images and banner in a flexible horizontal row */
+            align-items: center; /* Vertically centers the banner with the two side images */
+            justify-content: space-between; /* Pushes the images to the left and right edges */
+            gap: 15px; /* Adds clean spacing between the images and banner */
+            margin-bottom: 25px; /* Adds space below the header section */
+        }
+
+        /* Styles the two top header images (replaces old float:left and float:right) */
+        .header-img {
+            width: 275px; /* Keeps your exact desktop width */
+            max-width: 100%; /* Prevents the image from ever being wider than a phone screen */
+            height: 160px; /* Keeps your exact height */
+            object-fit: cover; /* Crops cleanly without stretching or squishing the image */
+            border-radius: 8px; /* Adds subtle rounded corners */
+        }
+
+        /* Styles the scrolling marquee container */
+        .banner-marquee {
+            flex: 1; /* Lets the banner automatically fill the exact space between the two images */
+            padding: 15px 0; /* Vertical padding so the border box isn't clipped */
+        }
+
+        /* Styles the "Computer Science" badge text (replaces old <font size="7">) */
+        .banner-text {
+            color: #2B4C78; /* Keeps your dark blue text color */
+            font-size: 2.2rem; /* Responsive equivalent to HTML size="7" */
+            font-weight: bold; /* Makes the title bold */
+            border: 5px solid #2B4C78; /* Keeps your bordered badge look */
+            border-radius: 15px; /* Keeps your rounded corners */
+            padding: 10px 20px; /* Inner spacing inside the badge */
+            display: inline-block; /* Ensures padding and border wrap tightly around the text */
+            white-space: nowrap; /* Keeps "Computer Science" on one line while scrolling */
+        }
+
+        /* Styles all section headings (replaces old <font color="#00544D" size="6">) */
+        h1, h2 {
+            color: #00544D; /* Keeps your dark teal heading color */
+            font-size: 1.8rem; /* Responsive equivalent to HTML size="6" */
+            margin-top: 25px; /* Space above each heading */
+            margin-bottom: 10px; /* Space below each heading */
+        }
+
+        /* Styles paragraphs and bullet points (replaces old <font size="5">) */
+        p, li {
+            font-size: 1.25rem; /* Responsive equivalent to HTML size="5" */
+            color: #111111; /* Crisp dark text for strong readability */
+        }
+
+        /* Adds a little vertical spacing between bullet points */
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Bottom image gallery container (replaces inline flex without wrap) */
+        .gallery {
+            display: flex; /* Aligns images side-by-side in a flexible row */
+            flex-wrap: wrap; /* CRITICAL FOR MOBILE: Lets images wrap onto new rows instead of overflowing */
+            justify-content: center; /* Centers the images neatly on every screen size */
+            gap: 15px; /* Even spacing between every image */
+            margin-top: 30px; /* Space above the gallery */
+        }
+
+        /* Styles each of the 6 gallery images at the bottom */
+        .gallery img {
+            width: 275px; /* Keeps your desktop image width */
+            max-width: 100%; /* Shrinks image gracefully if a phone is narrower than 275px */
+            height: 160px; /* Keeps your exact height */
+            object-fit: cover; /* Prevents image distortion */
+            border-radius: 8px; /* Subtle rounded corners */
+        }
+
+        /* MOBILE MEDIA QUERY: These rules automatically activate on screens 768px wide or smaller (phones/tablets) */
+        @media (max-width: 768px) {
+            body {
+                margin: 5px; /* Reduces outer margin so phones don't waste screen space */
+                padding: 12px; /* Reduces inner padding for wider text area on phones */
+                border-width: 3px; /* Slightly thinner border for small screens */
+            }
+
+            .header-row {
+                flex-direction: column; /* Stacks top image, banner, and second image vertically on phones */
+            }
+
+            .header-img {
+                width: 100%; /* Makes top images span the full width of the phone screen */
+                height: 180px; /* Slightly taller so they look great full-width */
+            }
+
+            .banner-marquee {
+                width: 100%; /* Lets the marquee span the full phone width */
+            }
+
+            .banner-text {
+                font-size: 1.4rem; /* Scales down the banner text so it fits comfortably on a phone */
+                padding: 8px 14px; /* Slightly tighter padding inside the badge on mobile */
+            }
+
+            h1, h2 {
+                font-size: 1.4rem; /* Scales headings down cleanly for mobile reading */
+            }
+
+            p, li {
+                font-size: 1.05rem; /* Scales body text to an ideal mobile reading size */
+            }
+
+            .gallery img {
+                width: 100%; /* Stacks gallery images cleanly 1-per-row on narrow phone screens */
+                height: 180px; /* Consistent height on mobile */
+            }
+        }
+    </style>
 </head>
-<body background="images/bgimg.jpeg" style="border: 5px solid #2B4C78; padding: 20px; margin: 15px;">
+<body>
 
-    <img src="images/imagescomputer.jpeg" style="float:left;width:275px;height:160px;">
+    <!-- Top header section replacing the old float layout and hspace="79" -->
+    <div class="header-row">
+        <!-- Left header image -->
+        <img src="images/imagescomputer.jpeg" alt="Computer illustration" class="header-img">
 
-    <img src="images/chip.jpeg" style="float:right;width:275px;height:160px;">
+        <!-- Scrolling marquee banner (kept per your original design, now full-width flexible) -->
+        <marquee direction="right" scrollamount="15" class="banner-marquee">
+            <span class="banner-text">Computer Science</span>
+        </marquee>
 
-    <marquee direction="right" scrollamount="23" width="60%" hspace="79" style="line-height: 160px;">
-        <font color="#2B4C78" size="7" style="border: 5px solid #2B4C78; border-radius: 15px; padding: 10px 20px;"><b>Computer Science</b></font>
-    </marquee>
-
-    <br><br>
-    <h1><font color="#00544D" size="6"><b>What is Computer Science?</b></font></h1>
-
-    <p><font size="5">Computer Science is the study of computation, information, and automation—covering both the math and theory behind how problems can be solved and the practical engineering used to build hardware and software. At its core, it's about figuring out what computers can and cannot automate, and how to do it efficiently.</font></p>
-
-    <br>
-    <font size="6" color="#00544D"><b>Core areas</b></font>
-
-    <ul>
-        <li><font size="5">Algorithms &amp; data structures: Step-by-step recipes for solving problems and ways to organize data so programs run fast.</font></li>
-        <li><font size="5">Theory of computation &amp; languages: Abstract models of computing, complexity limits, and how programming languages are designed and translated.</font></li>
-        <li><font size="5">Systems &amp; hardware: Operating systems, computer architecture, networks, databases, and distributed computing.</font></li>
-        <li><font size="5">Software engineering &amp; HCI: Principles for building reliable applications and designing usable interfaces between people and machines.</font></li>
-        <li><font size="5">AI, security &amp; graphics: Machine learning, computer vision, natural language processing, cryptography/cybersecurity, and visual computing.</font></li>
-    </ul>
-
-    <br>
-    <font size="6" color="#00544D"><b>Computer science vs. programming &amp; IT</b></font>
-
-    <ul>
-        <li><font size="5">Programming is a tool within computer science—writing, testing, and refining instructions for a machine.</font></li>
-        <li><font size="5">IT (information technology) focuses more on deploying, administering, and supporting existing systems and networks for organizations, whereas computer science leans deeper into algorithms, design, and underlying principles.</font></li>
-    </ul>
-
-    <br>
-    <div style="display: flex; justify-content: space-between;">
-        <img src="images/chip.com.jpeg" style="width:275px;height:160px;">
-        <img src="images/net.jpeg" style="width:275px;height:160px;">
-        <img src="images/robot.jpeg" style="width:275px;height:160px;">
-        <img src="images/data.jpeg" style="width:275px;height:160px;">
-        <img src="images/touchoflife.jpeg" style="width:275px;height:160px;">
-        <img src="images/imagescode.jpeg" style="width:275px;height:160px;">
+        <!-- Right header image -->
+        <img src="images/chip.jpeg" alt="Microchip illustration" class="header-img">
     </div>
 
-</body>
-</html>
+    <!-- Main page heading using semantic <h1> instead of <font> -->
+    <h1>What is Computer Science?</h1>
+
+    <!-- Intro paragraph styled automatically by the 'p' CSS rule above -->
+    <p>Computer Science is the study of computation, information, and automation—covering both the math and theory behind how problems can be solved and the practical engineering used to build hardware and software. At its core, it's about figuring out what computers can and cannot automate, and how to do it efficiently.</p>
+
+    <!-- Second section heading using semantic <h2> for proper document structure -->
+    <h2>Core areas</h2>
+
+    <!-- Unordered bullet list styled automatically by the 'li' CSS rule above -->
+    <ul>
+        <li>Algorithms &amp; data structures: Step-by-step recipes for solving problems and ways to organize data so programs run fast.</li>
+        <li>Theory of computation &amp; languages: Abstract models of computing, complexity limits, and how programming languages are designed and translated.</li>
+        <li>Systems &amp; hardware: Operating systems, computer architecture, networks, databases, and distributed computing.</li>
+        <li>Software engineering &amp; HCI: Principles for building reliable applications and designing usable interfaces between people and machines.</li>
+        <li>AI, security &amp; graphics: Machine learning, computer vision, natural language processing, cryptography/cybersecurity, and visual computing.</li>
+    </ul>
+
+    <!-- Third section heading using semantic <h2> -->
+    <h2>Computer science vs. programming &amp; IT</h2>
+
+    <!-- Second bullet list -->
+    <ul>
+        <li>Programming is a tool within computer science—writing, testing, and refining instructions for a machine.</li>
+        <li>IT (information technology) focuses more on deploying, administering, and supporting existing systems and networks for organizations, whereas computer science leans deeper into algorithms, design, and underlying principles.</li>
+    </ul>
+
